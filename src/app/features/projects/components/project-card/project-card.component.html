@@ -1,0 +1,30 @@
+<a class="project-card" [routerLink]="['/projects', project.userId]">
+  <div class="project-card__top">
+    <div>
+      <h2>{{ project.name }}</h2>
+      <p class="project-card__count">{{ project.taskCount }} {{ project.taskCount === 1 ? 'task' : 'tasks' }}</p>
+    </div>
+    <app-status-badge
+      [label]="project.status | titlecase"
+      [tone]="project.status === 'completed' ? 'success' : project.status === 'in-progress' ? 'warning' : 'neutral'"
+      [compact]="true"
+    />
+  </div>
+
+  <div class="project-card__progress-heading">
+    <span>Progress</span>
+    <strong>{{ completionPercent }}%</strong>
+  </div>
+  <div class="project-card__progress-track" aria-hidden="true">
+    <span
+      [class.project-card__progress-fill--complete]="project.status === 'completed'"
+      [class.project-card__progress-fill--active]="project.status === 'in-progress'"
+      [style.width.%]="completionPercent"
+    ></span>
+  </div>
+
+  <footer class="project-card__footer">
+    <span>Completed tasks</span>
+    <strong>{{ project.completedTaskCount }}/{{ project.taskCount }} done</strong>
+  </footer>
+</a>

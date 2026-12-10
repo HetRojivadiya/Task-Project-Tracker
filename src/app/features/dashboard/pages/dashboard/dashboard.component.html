@@ -1,0 +1,90 @@
+<main class="dashboard-page">
+  <header class="dashboard-header">
+    <div>
+      <h1>Dashboard</h1>
+      <p class="dashboard-intro">Overview across all projects and tasks</p>
+    </div>
+    <button type="button" class="projects-button" (click)="openProjects()">
+      <span aria-hidden="true">↗</span> View projects
+    </button>
+  </header>
+
+  <ng-container *ngIf="viewModel$ | async as vm">
+    <p *ngIf="vm.loading" class="state-message" role="status">Loading dashboard…</p>
+
+    <section *ngIf="vm.errorMessage as message" class="error-state" role="alert">
+      <p>{{ message }}</p>
+      <button type="button" (click)="loadStats()">Try again</button>
+    </section>
+
+    <ng-container *ngIf="vm.stats as stats">
+      <section class="stats-grid" aria-label="Task and project summary">
+        <article class="stat-card stat-card--projects">
+          <p class="stat-label">Total projects</p>
+          <p class="stat-value">{{ stats.totalProjects }}</p>
+          <p class="stat-note">Active workspaces</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Total tasks</p>
+          <p class="stat-value">{{ stats.totalTasks }}</p>
+          <p class="stat-note">Across all projects</p>
+        </article>
+        <article class="stat-card stat-card--completed">
+          <p class="stat-label">Completed</p>
+          <p class="stat-value">{{ stats.completedTasks }}</p>
+          <p class="stat-note">{{ stats.completionPercent }}% completion</p>
+        </article>
+        <article class="stat-card stat-card--pending">
+          <p class="stat-label">Pending</p>
+          <p class="stat-value">{{ stats.pendingTasks }}</p>
+          <p class="stat-note">Tasks to work on</p>
+        </article>
+      </section>
+
+      <div class="dashboard-panels">
+        <section class="panel status-panel" aria-labelledby="status-heading">
+          <h2 id="status-heading">Tasks by status</h2>
+          <div *ngFor="let status of stats.statusSummary" class="status-row">
+            <div class="status-row__labels">
+              <span>{{ status.label }}</span>
+              <span><strong>{{ status.count }}</strong><small>({{ status.percent }}%)</small></span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span
+                class="progress-fill"
+                [class.progress-fill--neutral]="status.tone === 'neutral'"
+                [class.progress-fill--progress]="status.tone === 'progress'"
+                [class.progress-fill--success]="status.tone === 'success'"
+                [style.width.%]="status.percent"
+              ></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel snapshot-panel" aria-labelledby="snapshot-heading">
+          <div class="panel-heading">
+            <h2 id="snapshot-heading">Projects snapshot</h2>
+            <a routerLink="/projects">View all projects <span aria-hidden="true">→</span></a>
+          </div>
+
+          <p *ngIf="stats.projectSnapshot.length === 0" class="empty-snapshot">No projects to show yet.</p>
+
+          <a
+            *ngFor="let item of stats.projectSnapshot"
+            class="snapshot-row"
+            [routerLink]="['/projects', item.project.userId]"
+          >
+            <span class="snapshot-row__name">{{ item.project.name }}</span>
+            <span class="snapshot-row__progress" aria-hidden="true">
+              <span [style.width.%]="item.completionPercent"></span>
+            </span>
+            <span class="snapshot-row__percent">{{ item.completionPercent }}%</span>
+            <span class="snapshot-row__count">
+              {{ item.project.completedTaskCount }}/{{ item.project.taskCount }}
+            </span>
+          </a>
+        </section>
+      </div>
+    </ng-container>
+  </ng-container>
+</main>

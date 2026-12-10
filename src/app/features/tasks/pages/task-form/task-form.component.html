@@ -1,0 +1,76 @@
+<div class="task-modal-backdrop" role="presentation" (click)="dismiss.emit()" (keydown.escape)="dismiss.emit()" tabindex="-1">
+  <section
+    class="task-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="task-form-title"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="task-modal__header">
+      <h2 id="task-form-title">Add new task</h2>
+      <button type="button" class="task-modal__close" aria-label="Close add task dialog" [disabled]="submitting" (click)="dismiss.emit()">×</button>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="task-modal__body">
+        <label class="modal-field">
+          <span>Task title</span>
+          <input
+            formControlName="title"
+            type="text"
+            placeholder="Enter a task title"
+            [class.modal-field__control--invalid]="form.controls.title.touched && form.controls.title.invalid"
+          />
+          <small *ngIf="form.controls.title.touched && (form.controls.title.hasError('required') || form.controls.title.hasError('trimmedRequired'))" class="field-error">
+            Enter a task title.
+          </small>
+          <small *ngIf="form.controls.title.touched && (form.controls.title.hasError('minlength') || form.controls.title.hasError('trimmedMinLength'))" class="field-error">
+            Title must be at least 3 characters.
+          </small>
+        </label>
+
+        <label class="modal-field">
+          <span>Due date</span>
+          <input
+            formControlName="dueDate"
+            type="date"
+            [min]="minDate"
+            [class.modal-field__control--invalid]="form.controls.dueDate.touched && form.controls.dueDate.invalid"
+          />
+          <small *ngIf="form.controls.dueDate.touched && form.controls.dueDate.hasError('required')" class="field-hint field-error">
+            Choose a due date.
+          </small>
+          <small *ngIf="form.controls.dueDate.touched && form.controls.dueDate.hasError('pastDate')" class="field-error">
+            Due date cannot be in the past.
+          </small>
+          <small *ngIf="!form.controls.dueDate.touched || !form.controls.dueDate.invalid" class="field-hint">
+            Must not be in the past.
+          </small>
+        </label>
+
+        <fieldset class="modal-field priority-field">
+          <legend>Priority</legend>
+          <div class="priority-segment" role="group" aria-label="Task priority">
+            <button
+              *ngFor="let priority of priorities"
+              type="button"
+              [class.priority-segment__option--selected]="form.controls.priority.value === priority"
+              [attr.aria-pressed]="form.controls.priority.value === priority"
+              (click)="selectPriority(priority)"
+            >{{ priority | titlecase }}</button>
+          </div>
+        </fieldset>
+
+        <p *ngIf="errorMessage" class="submit-error" role="alert">{{ errorMessage }}</p>
+      </div>
+
+      <footer class="task-modal__footer">
+        <button type="button" class="cancel-button" [disabled]="submitting" (click)="dismiss.emit()">Cancel</button>
+        <button type="submit" class="submit-button" [disabled]="submitting">
+          <span aria-hidden="true">＋</span>
+          {{ submitting ? 'Adding…' : 'Add Task' }}
+        </button>
+      </footer>
+    </form>
+  </section>
+</div>

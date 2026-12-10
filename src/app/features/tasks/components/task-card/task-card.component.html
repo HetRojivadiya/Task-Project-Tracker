@@ -1,0 +1,53 @@
+<article class="task-card" [class.task-card--complete]="task.completed" role="row">
+  <label class="task-card__checkbox" role="cell">
+    <input
+      type="checkbox"
+      [checked]="task.completed"
+      [disabled]="processing || actionsDisabled"
+      [attr.aria-label]="task.completed ? 'Mark ' + task.title + ' pending' : 'Mark ' + task.title + ' complete'"
+      (change)="toggleCompletion.emit(task)"
+    />
+  </label>
+
+  <div class="task-card__title" role="cell">{{ task.title }}</div>
+
+  <div class="task-card__priority" role="cell">
+    <app-status-badge
+      *ngIf="task.priority; else noPriority"
+      [label]="task.priority | titlecase"
+      [tone]="task.priority"
+      [compact]="true"
+    />
+    <ng-template #noPriority><span class="task-card__empty-value">—</span></ng-template>
+  </div>
+
+  <div class="task-card__due-date" role="cell" [class.task-card__due-date--overdue]="isOverdue">
+    <time *ngIf="task.dueDate; else noDueDate" [attr.datetime]="task.dueDate">
+      {{ task.dueDate | date: 'MMM d' }}<span *ngIf="isOverdue"> · overdue</span>
+    </time>
+    <ng-template #noDueDate><span class="task-card__empty-value">—</span></ng-template>
+  </div>
+
+  <div class="task-card__actions" role="cell">
+    <ng-container *ngIf="!confirmDelete">
+      <button
+        type="button"
+        class="task-card__delete"
+        [disabled]="processing || actionsDisabled"
+        [attr.aria-label]="'Delete ' + task.title"
+        (click)="requestDelete.emit(task)"
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2m-7 0 1 10h8l1-10M8.5 9v4m3-4v4"/></svg>
+      </button>
+    </ng-container>
+
+    <div *ngIf="confirmDelete" class="task-card__confirmation" role="group" aria-label="Confirm task deletion">
+      <button type="button" class="task-card__confirm" [disabled]="processing || actionsDisabled" (click)="confirmDeleteTask.emit(task)">
+        {{ processing ? 'Deleting…' : 'Confirm' }}
+      </button>
+      <button type="button" class="task-card__cancel" [disabled]="processing || actionsDisabled" (click)="cancelDelete.emit()">
+        Cancel
+      </button>
+    </div>
+  </div>
+</article>

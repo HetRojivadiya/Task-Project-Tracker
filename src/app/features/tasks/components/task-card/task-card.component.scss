@@ -1,0 +1,114 @@
+:host {
+  display: block;
+}
+
+.task-card {
+  display: grid;
+  grid-template-columns: var(--task-table-columns, 22px minmax(0, 1fr) 70px 76px 28px);
+  align-items: center;
+  gap: 9px;
+  min-height: 37px;
+  padding: 0 10px;
+  color: #343a49;
+  background: #fff;
+  border-top: 1px solid #eef0f3;
+  font-size: 9px;
+}
+
+.task-card--complete .task-card__title {
+  color: #9298a4;
+  text-decoration: line-through;
+}
+
+.task-card__checkbox {
+  display: grid;
+  place-items: center;
+}
+
+.task-card__checkbox input {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  accent-color: #19a36c;
+  cursor: pointer;
+}
+
+.task-card__checkbox input:disabled {
+  cursor: wait;
+}
+
+.task-card__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-card__priority,
+.task-card__due-date {
+  color: #687080;
+  white-space: nowrap;
+}
+
+.task-card__due-date--overdue {
+  color: #d34949;
+}
+
+.task-card__empty-value {
+  color: #a1a6b0;
+}
+
+.task-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+button {
+  display: inline-grid;
+  min-width: 22px;
+  min-height: 22px;
+  place-items: center;
+  padding: 3px;
+  color: #737b8b;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  color: #3c4fb4;
+  background: #f0f2ff;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.task-card__delete svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.35;
+}
+
+.task-card__confirmation {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.task-card__confirm {
+  color: #a02d2d;
+}
+
+.task-card__cancel {
+  color: #687080;
+}

@@ -1,0 +1,28 @@
+<main class="projects-page">
+  <ng-container *ngIf="viewModel$ | async as vm">
+    <header class="projects-page__header">
+      <div>
+        <h1>Projects</h1>
+        <p class="projects-page__description">{{ vm.projects.length }} projects · derived from task owners</p>
+      </div>
+      <label class="project-search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+        <input type="search" placeholder="Search projects" aria-label="Search projects" (input)="setSearchTerm($event)" />
+      </label>
+    </header>
+
+    <p *ngIf="vm.loading" class="state-message" role="status">Loading projects…</p>
+
+    <section *ngIf="vm.errorMessage as message" class="error-state" role="alert">
+      <p>{{ message }}</p>
+      <button type="button" (click)="loadProjects()">Try again</button>
+    </section>
+
+    <p *ngIf="!vm.loading && !vm.errorMessage && filteredProjects(vm.projects).length === 0" class="state-message">
+      {{ searchTerm ? 'No projects match your search.' : 'No projects were found.' }}
+    </p>
+    <section *ngIf="filteredProjects(vm.projects).length > 0" class="project-grid" aria-label="Projects">
+      <app-project-card *ngFor="let project of filteredProjects(vm.projects)" [project]="project" />
+    </section>
+  </ng-container>
+</main>

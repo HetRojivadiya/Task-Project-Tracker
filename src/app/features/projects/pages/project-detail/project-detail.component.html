@@ -1,0 +1,116 @@
+<main class="project-detail-page">
+  <ng-container *ngIf="viewModel$ | async as vm">
+    <header class="project-detail-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/projects">Projects</a>
+        <span aria-hidden="true">/</span>
+        <span>Project — User {{ vm.userId }}</span>
+      </nav>
+
+      <div class="project-heading">
+        <div>
+          <h1>Project — User {{ vm.userId }}</h1>
+          <p class="project-endpoint" [class.project-endpoint--error]="vm.error">
+            GET /todos/user/{{ vm.userId }}<span *ngIf="!vm.loading && !vm.error"> · {{ displayTotal(vm.total) }} tasks total</span><span *ngIf="vm.error"> · {{ vm.error.title | lowercase }}</span>
+          </p>
+        </div>
+        <button
+          *ngIf="vm.userId > 0 && !vm.error"
+          type="button"
+          class="add-task-button"
+          [attr.aria-expanded]="showTaskForm"
+          (click)="toggleTaskForm()"
+        >
+          <span aria-hidden="true">{{ showTaskForm ? '−' : '+' }}</span>
+          {{ showTaskForm ? 'Close' : 'Add Task' }}
+        </button>
+      </div>
+    </header>
+
+    <app-task-form
+      *ngIf="showTaskForm && vm.userId > 0 && !vm.error"
+      [userId]="vm.userId"
+      [submitting]="creatingTask || pendingTaskIds.size > 0"
+      [errorMessage]="createErrorMessage"
+      (taskSubmit)="addTask($event)"
+      (dismiss)="showTaskForm = false"
+    />
+
+    <p *ngIf="vm.loading" class="state-message" role="status">Loading tasks…</p>
+    <p *ngIf="taskActionError" class="task-action-error" role="alert">{{ taskActionError }}</p>
+    <p *ngIf="pendingTaskIds.size > 0" class="task-action-progress" role="status">Saving task changes…</p>
+
+    <section *ngIf="vm.error as error" class="task-error-panel" role="alert">
+      <span class="task-error-panel__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3.5 22 21H2z"/><path d="M12 9v5m0 3.5h.01"/></svg>
+      </span>
+      <h2>{{ error.title }}</h2>
+      <p>{{ error.message }}</p>
+      <button *ngIf="error.retryable" type="button" class="task-error-panel__retry" (click)="retryPage()">
+        <span aria-hidden="true">↻</span> Retry
+      </button>
+      <a routerLink="/projects" class="task-error-panel__projects">Back to Projects</a>
+      <code>{{ error.code }}</code>
+    </section>
+
+    <ng-container *ngIf="!vm.loading && !vm.error">
+      <section *ngIf="displayTotal(vm.total) === 0" class="state-message empty-state" aria-live="polite">
+        This project has no tasks yet. Use <strong>Add Task</strong> to create one.
+      </section>
+
+      <section *ngIf="displayTotal(vm.total) > 0" class="task-table" role="table" aria-label="Project tasks">
+        <div class="task-table-header" role="row">
+          <span role="columnheader" aria-label="Completion"></span>
+          <span role="columnheader">Task</span>
+          <span role="columnheader">Priority</span>
+          <span role="columnheader">Due date</span>
+          <span role="columnheader">Actions</span>
+        </div>
+        <div class="task-table-body" role="rowgroup">
+          <ng-container *ngFor="let task of vm.tasks">
+            <app-task-card
+              *ngIf="!isTaskHidden(task)"
+              [task]="displayTask(task)"
+              [processing]="isTaskProcessing(task)"
+              [actionsDisabled]="creatingTask || pendingTaskIds.size > 0"
+              [confirmDelete]="isDeleteConfirmationOpen(task)"
+              (toggleCompletion)="toggleTask($event)"
+              (requestDelete)="requestTaskDelete($event)"
+              (confirmDeleteTask)="confirmTaskDelete($event)"
+              (cancelDelete)="cancelTaskDelete()"
+            />
+          </ng-container>
+        </div>
+      </section>
+    </ng-container>
+
+    <nav *ngIf="displayPageCount(vm.total) > 1 && !vm.error" class="pagination" aria-label="Task pages">
+      <span class="pagination__summary">
+        Showing {{ vm.firstItem }}–{{ displayLastItem(vm) }} of {{ displayTotal(vm.total) }}
+      </span>
+      <div class="pagination__controls">
+        <button
+          type="button"
+          class="pagination__edge"
+          [disabled]="vm.page === 0 || pendingTaskIds.size > 0"
+          (click)="goToPage(vm.page - 1, displayTotal(vm.total))"
+        >Prev</button>
+        <button
+          *ngFor="let page of pageNumbers(displayPageCount(vm.total))"
+          type="button"
+          class="pagination__page"
+          [class.pagination__page--active]="page === vm.page"
+          [attr.aria-current]="page === vm.page ? 'page' : null"
+          [disabled]="pendingTaskIds.size > 0"
+          (click)="goToPage(page, displayTotal(vm.total))"
+        >{{ page + 1 }}</button>
+        <button
+          type="button"
+          class="pagination__edge"
+          [disabled]="(vm.page + 1) * vm.pageSize >= displayTotal(vm.total) || pendingTaskIds.size > 0"
+          (click)="goToPage(vm.page + 1, displayTotal(vm.total))"
+        >Next</button>
+      </div>
+    </nav>
+  </ng-container>
+</main>

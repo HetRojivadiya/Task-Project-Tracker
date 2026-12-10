@@ -1,0 +1,215 @@
+.task-modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(20 23 32 / 48%);
+}
+
+.task-modal {
+  width: min(440px, 36vw);
+  min-width: 240px;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  color: #252a35;
+  background: #fff;
+  border: 1px solid #dfe2e8;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgb(16 20 31 / 24%);
+  animation: modal-enter 140ms ease-out;
+}
+
+.task-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 14px;
+  border-bottom: 1px solid #eceef2;
+}
+
+.task-modal__header h2 {
+  margin: 0;
+  color: #222733;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.task-modal__close {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  padding: 0;
+  color: #697182;
+  background: #f1f2f5;
+  border: 0;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.task-modal__body {
+  display: grid;
+  gap: 11px;
+  padding: 13px 14px 14px;
+}
+
+.modal-field {
+  display: grid;
+  gap: 5px;
+  color: #626a79;
+  font-size: 9px;
+}
+
+.modal-field > span,
+.modal-field legend {
+  padding: 0;
+  color: #626a79;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.modal-field input {
+  width: 100%;
+  height: 31px;
+  padding: 0 8px;
+  color: #303644;
+  background: #fff;
+  border: 1px solid #dce0e7;
+  border-radius: 4px;
+  outline: none;
+  font: inherit;
+  font-size: 9px;
+}
+
+.modal-field input:focus {
+  border-color: #747fdb;
+  box-shadow: 0 0 0 2px rgb(89 108 229 / 12%);
+}
+
+.modal-field input.modal-field__control--invalid {
+  color: #762727;
+  background: #fff5f4;
+  border-color: #ed7771;
+}
+
+.field-hint,
+.field-error {
+  color: #9197a3;
+  font-size: 8px;
+  font-weight: 400;
+}
+
+.field-error {
+  color: #cf4545;
+}
+
+.priority-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.priority-field legend {
+  margin-bottom: 5px;
+}
+
+.priority-segment {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  background: #eff1f5;
+  border-radius: 5px;
+}
+
+.priority-segment button {
+  min-height: 25px;
+  padding: 0 8px;
+  color: #636b79;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.priority-segment button.priority-segment__option--selected {
+  color: #fff;
+  background: #242832;
+  box-shadow: 0 1px 2px rgb(16 20 31 / 14%);
+  font-weight: 700;
+}
+
+.submit-error {
+  margin: 0;
+  color: #c33838;
+  font-size: 8px;
+}
+
+.task-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 10px;
+  background: #f5f6f8;
+  border-top: 1px solid #eceef2;
+}
+
+.cancel-button,
+.submit-button {
+  display: inline-flex;
+  min-height: 27px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 9px;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.cancel-button {
+  color: #535b6a;
+  background: #fff;
+  border: 1px solid #dfe2e8;
+}
+
+.submit-button {
+  color: #222733;
+  background: #f5a900;
+  border: 1px solid #e69e00;
+  font-weight: 700;
+}
+
+.submit-button span {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.cancel-button:disabled,
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

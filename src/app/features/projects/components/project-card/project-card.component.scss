@@ -1,0 +1,87 @@
+.project-card {
+  display: block;
+  min-height: 132px;
+  padding: 13px 14px 11px;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #e3e8ef;
+  border-radius: 9px;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  border-color: #8c9cf4;
+  box-shadow: 0 0.5rem 1.5rem rgb(31 47 88 / 8%);
+  transform: translateY(-2px);
+}
+
+.project-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+h2 {
+  margin: 0;
+  color: #232733;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.project-card__count {
+  margin: 4px 0 0;
+  color: #7a8190;
+  font-size: 8px;
+}
+
+.project-card__progress-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 13px;
+  color: #7a8190;
+  font-size: 8px;
+}
+
+.project-card__progress-heading strong {
+  color: #343a49;
+  font-size: 8px;
+}
+
+.project-card__progress-track {
+  height: 4px;
+  margin-top: 4px;
+  overflow: hidden;
+  background: #e8ebf0;
+  border-radius: 5px;
+}
+
+.project-card__progress-track span {
+  display: block;
+  height: 100%;
+  background: #596ce5;
+  border-radius: inherit;
+}
+
+.project-card__progress-track .project-card__progress-fill--complete {
+  background: #19a36c;
+}
+
+.project-card__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 11px;
+  padding-top: 7px;
+  border-top: 1px solid #f0f1f4;
+  color: #8a909c;
+  font-size: 7px;
+}
+
+.project-card__footer strong {
+  color: #424958;
+  font-size: 7px;
+  font-weight: 600;
+}

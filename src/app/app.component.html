@@ -1,0 +1,31 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/" aria-label="Ledger dashboard">
+      <span class="brand-mark" aria-hidden="true">▣</span>
+      <span>Ledger</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a routerLink="/projects" routerLinkActive="is-active">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h5l1.5 1.7H17v7.3a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5z"/><path d="M3 7.2h14"/></svg>
+        <span>Projects</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-profile">
+      <span class="profile-avatar" aria-hidden="true">HR</span>
+      <span class="profile-copy">
+        <strong>Het Rojivadiya</strong>
+        <small>Product Owner</small>
+      </span>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <router-outlet />
+  </div>
+</div>
